@@ -9,7 +9,7 @@ from typing import Any, Callable, Dict, List
 from activescheduler import ActiveObject, scheduler
 
 logger = logging.getLogger()
-logger.setLevel(logging.DEBUG)
+#logger.setLevel(logging.DEBUG)
 
 
 @dataclass
@@ -41,8 +41,8 @@ class Message:
 class Messaging(ActiveObject):
     def __init__(self):
         super().__init__()
+        
         self.queue = Queue()
-        #self.set_active()
 
     def run(self):
         """This will always be called within the main-thread."""
@@ -53,8 +53,7 @@ class Messaging(ActiveObject):
                 if message.response:
                     message.response.response = result
             except Empty:
-                break
-        self.set_active()
+                self.cancel()
 
     def message(self, func: Callable, *args, **kwargs):
         """This may be called within a sub-thread."""
@@ -81,16 +80,18 @@ if __name__ == "__main__":
         return action
 
     def process(*args: List, **kwargs: Dict):
-        sleep(randint(1, 5))
-        logging.info(f"message: {args} {kwargs}")
+        s=randint(1, 5)
+        logging.info(f"{args[0]}: sleeping for {s} seconds")
+        sleep(s)
+        logging.info(f"{args[0]}: message_with_response: {args} {kwargs}")
         result = messaging.message_with_response(handler, *args, **kwargs)
-        logging.info(f"result: {result}")
+        logging.info(f"{args[0]}: result: {result}")
 
     for i in range(5):
         thread = Thread(
             target=process,
-            args=[f"Action {i}", "Param 1", "Param 2"],
-            kwargs={"param3": "Param 3"},
+            args=[f"Action {i}", "Param-1", "Param-2"],
+            kwargs={"param3": "Param-3"},
         )
         thread.start()
 

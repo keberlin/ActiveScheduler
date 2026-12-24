@@ -1,0 +1,6 @@
+# One movie per line:
+# title | duration_minutes | start1, start2, start3
+
+Violent Night 2 | 1h50m | 12:10, 14:55, 17:30, 20:30, 21:10
+The Cat in the Hat | 1h53m | 10:20, 11:20, 12:10, 13:10, 14:10, 17:10, 20:00
+Jingle All The Way | 1h29m | 14:10
